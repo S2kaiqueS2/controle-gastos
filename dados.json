@@ -1,0 +1,12 @@
+[
+    {
+        "nome": "processador",
+        "valor": 899.99,
+        "categoria": "lazer"
+    },
+    {
+        "nome": "mercado",
+        "valor": 500.0,
+        "categoria": "alimentacao"
+    }
+]
