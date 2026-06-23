@@ -8,6 +8,7 @@ CAMINHO_DADOS = os.path.join(os.path.dirname(__file__), 'dados.json')
 
 
 def carregar_gastos():
+    '''Carrega o arquivo dados.json no fluxo do programa principal'''
     if not os.path.exists(CAMINHO_DADOS):
         salvar_gastos([])
 
@@ -21,11 +22,13 @@ def carregar_gastos():
 
 
 def salvar_gastos(lista_de_gastos):
+    '''Salva os dados da lista_de_gastos dentro do arquivo JSON'''
     with open(CAMINHO_DADOS, 'w', encoding='utf-8') as arquivo:
         json.dump(lista_de_gastos, arquivo, indent=4, ensure_ascii=False)
 
 
 def exibir_menu():
+    '''Exibe o menu principal do programa'''
     print('> > > Menu Inicial < < <')
     print(
         '1 - Adicionar Gasto\n'
@@ -36,7 +39,9 @@ def exibir_menu():
         '0 - Sair'
     )
 
+
 def ler_int(mensagem):
+    '''Faz o tratamento de um número inteiro'''
     while True:
         try:
             num = int(input(f'{mensagem}'))
@@ -46,6 +51,7 @@ def ler_int(mensagem):
 
 
 def ler_float(mensagem):
+    '''Faz o tratamento de um número Flutuante (Float)'''
     while True:
         try:
             num = float(input(f'{mensagem}'))
@@ -55,6 +61,7 @@ def ler_float(mensagem):
 
 
 def adicionar_gasto():
+    '''Adiciona um gasto e salva esse gasto no arquivo'''
     lista_de_gastos = carregar_gastos()
 
     print()
@@ -75,6 +82,7 @@ def adicionar_gasto():
 
 
 def listar_gastos():
+    '''Faz a listagem de todos os gastos salvos'''
     lista_de_gastos = carregar_gastos()
     os.system('cls')
 
@@ -92,6 +100,7 @@ def listar_gastos():
 
 
 def ver_total_gasto():
+    '''Faz a soma de todos os gastos'''
     lista_de_gastos = carregar_gastos()
 
     if len(lista_de_gastos) == 0:
@@ -110,6 +119,7 @@ def ver_total_gasto():
 
 
 def remover_gasto():
+    '''Faz a remoção de um gasto salvo'''
     lista_de_gastos = carregar_gastos()
     listar_gastos()
 
@@ -133,6 +143,7 @@ def remover_gasto():
 
 
 def editar_gasto():
+    '''Edita um gasto salvo'''
     lista_de_gastos = carregar_gastos()
 
     if len(lista_de_gastos) == 0:
@@ -156,6 +167,7 @@ def editar_gasto():
     salvar_gastos(lista_de_gastos)
 
 while True:
+    '''Linha principal de fluxo do programa'''
     exibir_menu()
 
     escolha = int(input('Escolha: '))
